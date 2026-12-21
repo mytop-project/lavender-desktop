@@ -1,0 +1,29 @@
+name: Inspect KDE user units (diagnostic, tracker 1013)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    container: fedora:45
+    timeout-minutes: 60
+    steps:
+      - name: Install a full KDE desktop
+        run: |
+          dnf -y install @kde-desktop-environment kdeconnectd xdg-desktop-portal xdg-desktop-portal-kde xdg-desktop-portal-gtk systemd >/dev/null 2>&1 || dnf -y group install kde-desktop >/dev/null
+          rpm -q plasma-workspace kdeconnectd xdg-desktop-portal || true
+      - name: What graphical-session.target pulls in, and what KDE starts
+        run: |
+          cd /usr/lib/systemd/user
+          echo '== graphical-session.target'; cat graphical-session.target
+          echo '== *.wants of graphical-session and graphical-session-pre'; ls -la graphical-session.target.wants graphical-session-pre.target.wants 2>/dev/null || true
+          echo '== units with WantedBy= or RequiredBy= graphical-session(-pre).target'
+          grep -lE '^(WantedBy|RequiredBy|UpheldBy)=.*graphical-session(-pre)?\.target' * 2>/dev/null || true
+          echo '== units that BindsTo/PartOf/Requisite graphical-session.target'
+          grep -lE '^(BindsTo|PartOf|Requisite|After)=.*graphical-session\.target' * 2>/dev/null | head -100 || true
+          echo '== preset-enabled user units'; cat /usr/lib/systemd/user-preset/*.preset 2>/dev/null | grep -v '^#' | grep . | head -80
+          echo '== kdeconnect files'; rpm -ql kdeconnectd | grep -E 'systemd|autostart|dbus-1' || true
+          for f in /etc/xdg/autostart/org.kde.kdeconnect*.desktop /usr/share/dbus-1/services/org.kde.kdeconnect*.service; do echo "-- $f"; cat "$f" 2>/dev/null; done
+          echo '== plasma units'; ls /usr/lib/systemd/user | grep -E '^plasma|^kde|^app-|portal' || true
+          echo '== xdg-desktop-portal units'; cat xdg-desktop-portal.service; cat xdg-desktop-portal-kde.service 2>/dev/null; cat xdg-desktop-portal-gtk.service 2>/dev/null
