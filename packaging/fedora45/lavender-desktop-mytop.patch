@@ -1,0 +1,788 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 1840814..329fa16 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -254,7 +254,8 @@ add_definitions(
+ 
+ configure_file(config-workspace.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-workspace.h)
+ 
+-plasma_install_package(desktoppackage org.kde.plasma.desktop shells shell)
++# Lavender's copy of the shell package, imports the Rainbow modules (tracker #1013).
++plasma_install_package(desktoppackage com.oniimediaworks.lavender.desktop shells shell)
+ 
+ if (INSTALL_SDDM_THEME)
+     configure_file(sddm-theme/theme.conf.cmake ${CMAKE_CURRENT_BINARY_DIR}/sddm-theme/theme.conf)
+diff --git a/applets/CMakeLists.txt b/applets/CMakeLists.txt
+index f9b7a89..8139c59 100644
+--- a/applets/CMakeLists.txt
++++ b/applets/CMakeLists.txt
+@@ -6,7 +6,7 @@ add_subdirectory(trash)
+ 
+ add_subdirectory(taskmanager)
+ add_subdirectory(window-list)
+-plasma_install_package(icontasks org.kde.plasma.icontasks)
++plasma_install_package(icontasks com.oniimediaworks.lavender.icontasks)
+ 
+ if(PlasmaActivities_FOUND)
+    add_subdirectory(pager)
+diff --git a/applets/icontasks/metadata.json b/applets/icontasks/metadata.json
+index 038a7f2..75ba279 100644
+--- a/applets/icontasks/metadata.json
++++ b/applets/icontasks/metadata.json
+@@ -121,7 +121,7 @@
+         "Description[zh_TW]": "只顯示圖示的應用程式列",
+         "EnabledByDefault": true,
+         "Icon": "preferences-system-windows",
+-        "Id": "org.kde.plasma.icontasks",
++        "Id": "com.oniimediaworks.lavender.icontasks",
+         "License": "GPL-2.0+",
+         "Name": "Icons-Only Task Manager",
+         "Name[ar]": "مدير مهامّ بأيقونات فقط",
+@@ -183,5 +183,5 @@
+     "X-Plasma-Provides": [
+         "org.kde.plasma.multitasking"
+     ],
+-    "X-Plasma-RootPath": "org.kde.plasma.taskmanager"
++    "X-Plasma-RootPath": "com.oniimediaworks.lavender.taskmanager"
+ }
+diff --git a/applets/kicker/CMakeLists.txt b/applets/kicker/CMakeLists.txt
+index a73b70c..942de4c 100644
+--- a/applets/kicker/CMakeLists.txt
++++ b/applets/kicker/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ set_source_files_properties(ActionMenu.qml
+     PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+ 
+-plasma_add_applet(org.kde.plasma.kicker
++plasma_add_applet(com.oniimediaworks.lavender.kicker
+     QML_SOURCES
+     config.qml
+     ActionMenu.qml
+@@ -28,4 +28,4 @@ plasma_add_applet(org.kde.plasma.kicker
+     GENERATE_APPLET_CLASS
+ )
+ 
+-ecm_target_qml_sources(org.kde.plasma.kicker SOURCES code/tools.js PATH code)
++ecm_target_qml_sources(com.oniimediaworks.lavender.kicker SOURCES code/tools.js PATH code)
+diff --git a/applets/kicker/CompactRepresentation.qml b/applets/kicker/CompactRepresentation.qml
+index a271230..643956f 100644
+--- a/applets/kicker/CompactRepresentation.qml
++++ b/applets/kicker/CompactRepresentation.qml
+@@ -12,12 +12,12 @@ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ Item {
+     id: root
+ 
+-    readonly property bool isDash: Plasmoid.pluginName === "org.kde.plasma.kickerdash"
++    readonly property bool isDash: Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash"
+     readonly property bool vertical: (Plasmoid.formFactor === PlasmaCore.Types.Vertical)
+     readonly property bool useCustomButtonImage: (Plasmoid.configuration.useCustomButtonImage
+         && Plasmoid.configuration.customButtonImage.length !== 0)
+diff --git a/applets/kicker/ConfigGeneral.qml b/applets/kicker/ConfigGeneral.qml
+index 1db9cc6..39be91f 100644
+--- a/applets/kicker/ConfigGeneral.qml
++++ b/applets/kicker/ConfigGeneral.qml
+@@ -14,13 +14,13 @@ import org.kde.kcmutils as KCMUtils
+ import org.kde.kirigami as Kirigami
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.core as PlasmaCore
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.plasma.plasmoid
+ 
+ KCMUtils.SimpleKCM {
+     id: configGeneral
+ 
+-    readonly property bool isDash: (Plasmoid.pluginName === "org.kde.plasma.kickerdash")
++    readonly property bool isDash: (Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash")
+ 
+     property string cfg_icon: Plasmoid.configuration.icon
+     property bool cfg_useCustomButtonImage: Plasmoid.configuration.useCustomButtonImage
+diff --git a/applets/kicker/DashboardRepresentation.qml b/applets/kicker/DashboardRepresentation.qml
+index b0a6c95..431f986 100644
+--- a/applets/kicker/DashboardRepresentation.qml
++++ b/applets/kicker/DashboardRepresentation.qml
+@@ -12,7 +12,7 @@ import org.kde.ksvg as KSvg
+ import org.kde.plasma.components as PlasmaComponents
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ /* TODO
+  * Reverse middleRow layout + keyboard nav + filter list text alignment in rtl locales.
+diff --git a/applets/kicker/ItemListDelegate.qml b/applets/kicker/ItemListDelegate.qml
+index 2809f31..ae6a533 100644
+--- a/applets/kicker/ItemListDelegate.qml
++++ b/applets/kicker/ItemListDelegate.qml
+@@ -11,7 +11,7 @@ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.components as PlasmaComponents3
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasmoid
+ 
+diff --git a/applets/kicker/ItemListDialog.qml b/applets/kicker/ItemListDialog.qml
+index 80c0027..1bff339 100644
+--- a/applets/kicker/ItemListDialog.qml
++++ b/applets/kicker/ItemListDialog.qml
+@@ -10,7 +10,7 @@ import QtQuick.Layouts
+ 
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ Kicker.SubMenu {
+     id: itemDialog
+diff --git a/applets/kicker/ItemListView.qml b/applets/kicker/ItemListView.qml
+index 8d3fe42..4439086 100644
+--- a/applets/kicker/ItemListView.qml
++++ b/applets/kicker/ItemListView.qml
+@@ -11,7 +11,7 @@ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.plasma.extras as PlasmaExtras
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ PlasmaComponents3.ScrollView {
+     id: itemList
+diff --git a/applets/kicker/ItemMultiGridView.qml b/applets/kicker/ItemMultiGridView.qml
+index 69a61a6..6d2e9cc 100644
+--- a/applets/kicker/ItemMultiGridView.qml
++++ b/applets/kicker/ItemMultiGridView.qml
+@@ -10,7 +10,7 @@ import QtQuick
+ import org.kde.kirigami as Kirigami
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.components as PlasmaComponents
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ PlasmaComponents.ScrollView {
+     id: itemMultiGrid
+diff --git a/applets/kicker/MenuRepresentation.qml b/applets/kicker/MenuRepresentation.qml
+index f3593a1..c46172e 100644
+--- a/applets/kicker/MenuRepresentation.qml
++++ b/applets/kicker/MenuRepresentation.qml
+@@ -14,7 +14,7 @@ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ PlasmaComponents3.ScrollView {
+     id: root
+diff --git a/applets/kicker/main.qml b/applets/kicker/main.qml
+index a1254a9..fb854f2 100644
+--- a/applets/kicker/main.qml
++++ b/applets/kicker/main.qml
+@@ -11,7 +11,7 @@ import QtQuick.Layouts
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ PlasmoidItem {
+     id: kicker
+@@ -19,7 +19,7 @@ PlasmoidItem {
+     signal reset
+     signal modelRefreshed
+ 
+-    readonly property bool isDash: Plasmoid.pluginName === "org.kde.plasma.kickerdash"
++    readonly property bool isDash: Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash"
+ 
+     switchWidth: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumWidth
+     switchHeight: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumHeight
+diff --git a/applets/kickoff/ApplicationsPage.qml b/applets/kickoff/ApplicationsPage.qml
+index 76a058f..8df5edd 100644
+--- a/applets/kickoff/ApplicationsPage.qml
++++ b/applets/kickoff/ApplicationsPage.qml
+@@ -7,7 +7,7 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import QtQuick.Templates as T
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.extras as PlasmaExtras
+diff --git a/applets/kickoff/CMakeLists.txt b/applets/kickoff/CMakeLists.txt
+index ca34218..d2edcea 100644
+--- a/applets/kickoff/CMakeLists.txt
++++ b/applets/kickoff/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ set_source_files_properties(KickoffSingleton.qml ActionMenu.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+ 
+-plasma_add_applet(org.kde.plasma.kickoff
++plasma_add_applet(com.oniimediaworks.lavender.kickoff
+ QML_SOURCES
+     config.qml
+     main.xml
+@@ -35,4 +35,4 @@ RESOURCES
+ GENERATE_APPLET_CLASS
+ )
+ 
+-ecm_target_qml_sources(org.kde.plasma.kickoff SOURCES code/tools.js PATH code)
++ecm_target_qml_sources(com.oniimediaworks.lavender.kickoff SOURCES code/tools.js PATH code)
+diff --git a/applets/kickoff/ConfigGeneral.qml b/applets/kickoff/ConfigGeneral.qml
+index f424491..cbce153 100644
+--- a/applets/kickoff/ConfigGeneral.qml
++++ b/applets/kickoff/ConfigGeneral.qml
+@@ -14,7 +14,7 @@ import QtQuick.Layouts
+ import QtQuick.Controls as QQC2
+ 
+ import org.kde.plasma.core as PlasmaCore
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.ksvg as KSvg
+ import org.kde.iconthemes as KIconThemes
+ import org.kde.kirigami as Kirigami
+diff --git a/applets/kickoff/FullRepresentation.qml b/applets/kickoff/FullRepresentation.qml
+index f3b7031..c907d6f 100644
+--- a/applets/kickoff/FullRepresentation.qml
++++ b/applets/kickoff/FullRepresentation.qml
+@@ -16,7 +16,7 @@ import QtQuick
+ import QtQuick.Templates as T
+ import QtQuick.Layouts
+ import org.kde.plasma.plasmoid
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.extras as PlasmaExtras
+ 
+diff --git a/applets/kickoff/LeaveButtons.qml b/applets/kickoff/LeaveButtons.qml
+index bec3126..c25a07e 100644
+--- a/applets/kickoff/LeaveButtons.qml
++++ b/applets/kickoff/LeaveButtons.qml
+@@ -9,7 +9,7 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import QtQuick.Layouts
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.components as PC3
+ import org.kde.plasma.core as PlasmaCore
+diff --git a/applets/kickoff/ListOfGridsView.qml b/applets/kickoff/ListOfGridsView.qml
+index 1f4b442..a69122b 100644
+--- a/applets/kickoff/ListOfGridsView.qml
++++ b/applets/kickoff/ListOfGridsView.qml
+@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
+ 
+ import QtQuick
+ import org.kde.kitemmodels as KItemModels
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ 
+ KickoffListView {
+     id: root
+diff --git a/applets/kickoff/main.qml b/applets/kickoff/main.qml
+index 6b6c95d..e6734b1 100644
+--- a/applets/kickoff/main.qml
++++ b/applets/kickoff/main.qml
+@@ -18,7 +18,7 @@ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.components as PC3
+-import org.kde.plasma.private.kicker as Kicker
++import com.oniimediaworks.rainbow.kicker as Kicker
+ import org.kde.kirigami as Kirigami
+ 
+ import "code/tools.js" as Tools
+diff --git a/applets/minimizeall/CMakeLists.txt b/applets/minimizeall/CMakeLists.txt
+index 28c07fd..bc14444 100644
+--- a/applets/minimizeall/CMakeLists.txt
++++ b/applets/minimizeall/CMakeLists.txt
+@@ -1,2 +1,2 @@
+ 
+-plasma_install_package(package org.kde.plasma.minimizeall)
++plasma_install_package(package com.oniimediaworks.lavender.minimizeall)
+diff --git a/applets/minimizeall/package/metadata.json b/applets/minimizeall/package/metadata.json
+index 0ff3666..de84038 100644
+--- a/applets/minimizeall/package/metadata.json
++++ b/applets/minimizeall/package/metadata.json
+@@ -122,7 +122,7 @@
+         "Description[zh_TW]": "藉由將所有視窗最小化來顯示桌面",
+         "EnabledByDefault": true,
+         "Icon": "user-desktop",
+-        "Id": "org.kde.plasma.minimizeall",
++        "Id": "com.oniimediaworks.lavender.minimizeall",
+         "License": "GPL-2.0+",
+         "Name": "Minimize All Windows",
+         "Name[ar]": "صغّر كلّ النّوافذ",
+@@ -184,5 +184,5 @@
+     "X-Plasma-Provides": [
+         "org.kde.plasma.windowmanagement"
+     ],
+-    "X-Plasma-RootPath": "org.kde.plasma.showdesktop"
++    "X-Plasma-RootPath": "com.oniimediaworks.lavender.showdesktop"
+ }
+diff --git a/applets/showdesktop/CMakeLists.txt b/applets/showdesktop/CMakeLists.txt
+index c373a95..75c39c8 100644
+--- a/applets/showdesktop/CMakeLists.txt
++++ b/applets/showdesktop/CMakeLists.txt
+@@ -2,7 +2,7 @@ add_definitions(-DTRANSLATION_DOMAIN="plasma_applet_org.kde.plasma.showdesktop")
+ 
+ qt_add_dbus_interface(showdesktop_SRCS org.kde.KWin.xml kwin_interface)
+ 
+-plasma_add_applet(org.kde.plasma.showdesktop
++plasma_add_applet(com.oniimediaworks.lavender.showdesktop
+     QML_SOURCES
+         main.qml
+         Controller.qml
+@@ -16,7 +16,7 @@ plasma_add_applet(org.kde.plasma.showdesktop
+     GENERATE_APPLET_CLASS
+ )
+ 
+-target_link_libraries(org.kde.plasma.showdesktop PRIVATE
++target_link_libraries(com.oniimediaworks.lavender.showdesktop PRIVATE
+      Qt::Core
+      Qt::DBus
+      Qt::Qml
+diff --git a/applets/showdesktop/MinimizeAllController.qml b/applets/showdesktop/MinimizeAllController.qml
+index 1e35f0c..501ea9e 100644
+--- a/applets/showdesktop/MinimizeAllController.qml
++++ b/applets/showdesktop/MinimizeAllController.qml
+@@ -9,7 +9,7 @@
+ 
+ import QtQml
+ 
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ Controller {
+     id: controller
+diff --git a/applets/showdesktop/PeekController.qml b/applets/showdesktop/PeekController.qml
+index 4676568..e2c94e8 100644
+--- a/applets/showdesktop/PeekController.qml
++++ b/applets/showdesktop/PeekController.qml
+@@ -4,7 +4,7 @@
+     SPDX-License-Identifier: GPL-2.0-or-later
+ */
+ 
+-import plasma.applet.org.kde.plasma.showdesktop
++import plasma.applet.com.oniimediaworks.lavender.showdesktop
+ import org.kde.plasma.plasmoid
+ 
+ 
+diff --git a/applets/showdesktop/main.qml b/applets/showdesktop/main.qml
+index fbacb55..8b4e57d 100644
+--- a/applets/showdesktop/main.qml
++++ b/applets/showdesktop/main.qml
+@@ -45,7 +45,7 @@ PlasmoidItem {
+     * @c true if the current applet is Minimize All, @c false if the
+     * current applet is Show Desktop.
+     */
+-    readonly property bool isMinimizeAll: Plasmoid.pluginName === "org.kde.plasma.minimizeall"
++    readonly property bool isMinimizeAll: Plasmoid.pluginName === "com.oniimediaworks.lavender.minimizeall"
+ 
+     readonly property Controller primaryController: isMinimizeAll ? minimizeAllController : peekController
+ 
+diff --git a/applets/taskmanager/CMakeLists.txt b/applets/taskmanager/CMakeLists.txt
+index 6848151..4c30b88 100644
+--- a/applets/taskmanager/CMakeLists.txt
++++ b/applets/taskmanager/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.taskmanager\")
+ 
+-plasma_add_applet(org.kde.plasma.taskmanager
++plasma_add_applet(com.oniimediaworks.lavender.taskmanager
+     QML_SOURCES
+         qml/AudioStream.qml
+         qml/ConfigAppearance.qml
+@@ -33,15 +33,15 @@ plasma_add_applet(org.kde.plasma.taskmanager
+     GENERATE_APPLET_CLASS
+ )
+ 
+-kconfig_add_kcfg_files(org.kde.plasma.taskmanager ${CMAKE_SOURCE_DIR}/kcms/recentFiles/kactivitymanagerd_plugins_settings.kcfgc)
++kconfig_add_kcfg_files(com.oniimediaworks.lavender.taskmanager ${CMAKE_SOURCE_DIR}/kcms/recentFiles/kactivitymanagerd_plugins_settings.kcfgc)
+ 
+-ecm_qt_declare_logging_category(org.kde.plasma.taskmanager
++ecm_qt_declare_logging_category(com.oniimediaworks.lavender.taskmanager
+     HEADER log_settings.h
+     IDENTIFIER TASKMANAGER_DEBUG
+-    CATEGORY_NAME org.kde.plasma.taskmanager)
++    CATEGORY_NAME com.oniimediaworks.lavender.taskmanager)
+ 
+ # FIXME Cleanup no longer used libs.
+-target_link_libraries(org.kde.plasma.taskmanager PRIVATE
++target_link_libraries(com.oniimediaworks.lavender.taskmanager PRIVATE
+                       Qt::Core
+                       Qt::Qml
+                       Qt::Quick
+diff --git a/applets/taskmanager/qml/ConfigAppearance.qml b/applets/taskmanager/qml/ConfigAppearance.qml
+index 2588d5a..eba98b2 100644
+--- a/applets/taskmanager/qml/ConfigAppearance.qml
++++ b/applets/taskmanager/qml/ConfigAppearance.qml
+@@ -18,7 +18,7 @@ KCMUtils.SimpleKCM {
+ 
+     readonly property bool plasmaPaAvailable: Qt.createComponent("PulseAudio.qml").status === Component.Ready
+     readonly property bool plasmoidVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+-    readonly property bool iconOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks"
++    readonly property bool iconOnly: Plasmoid.pluginName === "com.oniimediaworks.lavender.icontasks"
+ 
+     property alias cfg_showToolTips: showToolTips.checked
+     property alias cfg_highlightWindows: highlightWindows.checked
+diff --git a/applets/taskmanager/qml/ConfigBehavior.qml b/applets/taskmanager/qml/ConfigBehavior.qml
+index bd4b7cf..e0f7b78 100644
+--- a/applets/taskmanager/qml/ConfigBehavior.qml
++++ b/applets/taskmanager/qml/ConfigBehavior.qml
+@@ -14,7 +14,7 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.plasmoid
+ 
+ import org.kde.plasma.workspace.dbus as DBus
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ KCMUtils.SimpleKCM {
+     id: root
+@@ -104,14 +104,14 @@ KCMUtils.SimpleKCM {
+ 
+         QQC2.CheckBox {
+             id: groupPopups
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+             text: i18nc("@option:check grouped task", "Combine into single button")
+             enabled: groupingStrategy.currentIndex > 0
+         }
+ 
+         QQC2.CheckBox {
+             id: onlyGroupWhenFull
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+             text: i18nc("@option:check grouped task","Group only when the Task Manager is full")
+             enabled: groupingStrategy.currentIndex > 0 && groupPopups.checked
+             Accessible.onPressAction: toggle()
+@@ -119,7 +119,7 @@ KCMUtils.SimpleKCM {
+ 
+         Item {
+             Kirigami.FormData.isSection: true
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+         }
+ 
+         QQC2.ComboBox {
+@@ -161,20 +161,20 @@ KCMUtils.SimpleKCM {
+ 
+         QQC2.CheckBox {
+             id: separateLaunchers
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+             text: i18nc("@option:check configure task sorting", "Keep launchers separate")
+             enabled: sortingStrategy.currentValue === TaskManager.TasksModel.SortManual
+         }
+ 
+         QQC2.CheckBox {
+             id: hideLauncherOnStart
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+             text: i18nc("@option:check for icons-and-text task manager", "Hide launchers after application startup")
+         }
+ 
+         Item {
+             Kirigami.FormData.isSection: true
+-            visible: (Plasmoid.pluginName !== "org.kde.plasma.icontasks")
++            visible: (Plasmoid.pluginName !== "com.oniimediaworks.lavender.icontasks")
+         }
+ 
+         QQC2.CheckBox {
+diff --git a/applets/taskmanager/qml/ContextMenu.qml b/applets/taskmanager/qml/ContextMenu.qml
+index 60acd17..28b7a25 100644
+--- a/applets/taskmanager/qml/ContextMenu.qml
++++ b/applets/taskmanager/qml/ContextMenu.qml
+@@ -12,9 +12,9 @@ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.extras as PlasmaExtras
+ 
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ import org.kde.plasma.private.mpris as Mpris
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ 
+ PlasmaExtras.Menu {
+     id: menu
+diff --git a/applets/taskmanager/qml/GroupDialog.qml b/applets/taskmanager/qml/GroupDialog.qml
+index 8866a24..d00d008 100644
+--- a/applets/taskmanager/qml/GroupDialog.qml
++++ b/applets/taskmanager/qml/GroupDialog.qml
+@@ -13,7 +13,7 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ 
+ PlasmaCore.PopupPlasmaWindow {
+     id: groupDialog
+diff --git a/applets/taskmanager/qml/MouseHandler.qml b/applets/taskmanager/qml/MouseHandler.qml
+index 2fd8586..16e755b 100644
+--- a/applets/taskmanager/qml/MouseHandler.qml
++++ b/applets/taskmanager/qml/MouseHandler.qml
+@@ -6,9 +6,9 @@
+ 
+ import QtQuick
+ 
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ 
+ DropArea {
+     id: dropArea
+diff --git a/applets/taskmanager/qml/PipeWireThumbnail.qml b/applets/taskmanager/qml/PipeWireThumbnail.qml
+index 9209ab5..a3b15a2 100644
+--- a/applets/taskmanager/qml/PipeWireThumbnail.qml
++++ b/applets/taskmanager/qml/PipeWireThumbnail.qml
+@@ -6,7 +6,7 @@
+ 
+ import QtQuick
+ import org.kde.pipewire as PipeWire
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ PipeWire.PipeWireSourceItem {
+     id: pipeWireSourceItem
+diff --git a/applets/taskmanager/qml/Task.qml b/applets/taskmanager/qml/Task.qml
+index 6506fca..d80118d 100644
+--- a/applets/taskmanager/qml/Task.qml
++++ b/applets/taskmanager/qml/Task.qml
+@@ -15,10 +15,10 @@ import org.kde.ksvg as KSvg
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ import org.kde.plasma.plasmoid
+ 
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ PlasmaCore.ToolTipArea {
+     id: task
+@@ -238,7 +238,7 @@ PlasmaCore.ToolTipArea {
+ 
+     onSmartLauncherEnabledChanged: {
+         if (smartLauncherEnabled && !smartLauncherItem) {
+-            const component = Qt.createComponent("plasma.applet.org.kde.plasma.taskmanager", "SmartLauncherItem");
++            const component = Qt.createComponent("plasma.applet.com.oniimediaworks.lavender.taskmanager", "SmartLauncherItem");
+             const smartLauncher = component.createObject(task);
+             component.destroy();
+ 
+diff --git a/applets/taskmanager/qml/TaskBadgeOverlay.qml b/applets/taskmanager/qml/TaskBadgeOverlay.qml
+index 4dfada9..3edfc84 100644
+--- a/applets/taskmanager/qml/TaskBadgeOverlay.qml
++++ b/applets/taskmanager/qml/TaskBadgeOverlay.qml
+@@ -15,7 +15,7 @@ Item {
+     readonly property bool verySmallIcon:
+         icon.width < Kirigami.Units.iconSizes.smallMedium ||
+         icon.height < Kirigami.Units.iconSizes.smallMedium
+-    readonly property bool shiftBadgeDown: (Plasmoid.pluginName === "org.kde.plasma.icontasks") && task.audioStreamIcon !== null
++    readonly property bool shiftBadgeDown: (Plasmoid.pluginName === "com.oniimediaworks.lavender.icontasks") && task.audioStreamIcon !== null
+     readonly property int badgeMaskY: shiftBadgeDown ? root.height - badgeRect.height : 0
+     readonly property int offset: Math.round(Math.max(Kirigami.Units.smallSpacing / 2, badgeMask.width / 32))
+     readonly property int extraHorizontalOffset: verySmallIcon && badgeRect.text.length > 2 ? -2 : 0
+diff --git a/applets/taskmanager/qml/TaskList.qml b/applets/taskmanager/qml/TaskList.qml
+index 9c21303..76c3a14 100644
+--- a/applets/taskmanager/qml/TaskList.qml
++++ b/applets/taskmanager/qml/TaskList.qml
+@@ -9,7 +9,7 @@ import QtQuick.Layouts
+ 
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ 
+ GridLayout {
+     property bool animating: false
+diff --git a/applets/taskmanager/qml/TaskProgressOverlay.qml b/applets/taskmanager/qml/TaskProgressOverlay.qml
+index 5068290..6645d80 100644
+--- a/applets/taskmanager/qml/TaskProgressOverlay.qml
++++ b/applets/taskmanager/qml/TaskProgressOverlay.qml
+@@ -10,7 +10,7 @@ import QtQuick.Templates as T
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.plasmoid
+ 
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ 
+ T.ProgressBar {
+     id: control
+diff --git a/applets/taskmanager/qml/code/LayoutMetrics.js b/applets/taskmanager/qml/code/LayoutMetrics.js
+index ffac060..0d3d480 100644
+--- a/applets/taskmanager/qml/code/LayoutMetrics.js
++++ b/applets/taskmanager/qml/code/LayoutMetrics.js
+@@ -10,12 +10,12 @@ const iconMargin = Math.round(Kirigami.Units.smallSpacing / 4);
+ const labelMargin = Kirigami.Units.smallSpacing;
+ 
+ function horizontalMargins() {
+-    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.plasma.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
++    const spacingAdjustment = (tasks.plasmoid.pluginName === "com.oniimediaworks.lavender.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
+     return (taskFrame.margins.left + taskFrame.margins.right) * (tasks.vertical ? 1 : spacingAdjustment);
+ }
+ 
+ function verticalMargins() {
+-    const spacingAdjustment = (tasks.plasmoid.pluginName === "org.kde.plasma.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
++    const spacingAdjustment = (tasks.plasmoid.pluginName === "com.oniimediaworks.lavender.icontasks") ? tasks.plasmoid.configuration.iconSpacing : 1
+     return (taskFrame.margins.top + taskFrame.margins.bottom) * (tasks.vertical ? spacingAdjustment : 1);
+ }
+ 
+diff --git a/applets/taskmanager/qml/main.qml b/applets/taskmanager/qml/main.qml
+index 969460c..bf40c14 100644
+--- a/applets/taskmanager/qml/main.qml
++++ b/applets/taskmanager/qml/main.qml
+@@ -17,8 +17,8 @@ import org.kde.kirigami as Kirigami
+ 
+ import org.kde.plasma.workspace.trianglemousefilter
+ 
+-import org.kde.taskmanager as TaskManager
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
++import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
+ import org.kde.plasma.workspace.dbus as DBus
+ 
+ PlasmoidItem {
+@@ -32,7 +32,7 @@ PlasmoidItem {
+ 
+     readonly property bool shouldShrinkToZero: tasksModel.count === 0
+     readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+-    readonly property bool iconsOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks"
++    readonly property bool iconsOnly: Plasmoid.pluginName === "com.oniimediaworks.lavender.icontasks"
+ 
+     property Task toolTipOpenedByClick
+     property Task toolTipAreaItem
+diff --git a/applets/window-list/CMakeLists.txt b/applets/window-list/CMakeLists.txt
+index 9755b36..f84889e 100644
+--- a/applets/window-list/CMakeLists.txt
++++ b/applets/window-list/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ # SPDX-FileCopyrightText: 2025 Nicolas Fella <nicolas.fella@gmx.de>
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+-plasma_add_applet(org.kde.plasma.windowlist
++plasma_add_applet(com.oniimediaworks.lavender.windowlist
+     QML_SOURCES
+         ConfigGeneral.qml
+         config.qml
+diff --git a/applets/window-list/ConfigGeneral.qml b/applets/window-list/ConfigGeneral.qml
+index 5d324ee..e304a4b 100644
+--- a/applets/window-list/ConfigGeneral.qml
++++ b/applets/window-list/ConfigGeneral.qml
+@@ -12,7 +12,7 @@ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.kirigami as Kirigami
+ import org.kde.kcmutils as KCM
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ KCM.SimpleKCM {
+     id: root
+diff --git a/applets/window-list/main.qml b/applets/window-list/main.qml
+index c1f50e8..77b57c9 100644
+--- a/applets/window-list/main.qml
++++ b/applets/window-list/main.qml
+@@ -14,7 +14,7 @@ import org.kde.plasma.components as PlasmaComponents
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.kirigami as Kirigami
+ 
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ 
+ PlasmoidItem {
+     id: root
+diff --git a/desktoppackage/contents/configuration/PanelConfiguration.qml b/desktoppackage/contents/configuration/PanelConfiguration.qml
+index 3ab75b0..46f48a8 100644
+--- a/desktoppackage/contents/configuration/PanelConfiguration.qml
++++ b/desktoppackage/contents/configuration/PanelConfiguration.qml
+@@ -11,7 +11,7 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.components as PC3
+-import org.kde.plasma.shell
++import com.oniimediaworks.rainbow.shell
+ import org.kde.kquickcontrols
+ import "panelconfiguration"
+ 
+diff --git a/desktoppackage/contents/explorer/AppletAlternatives.qml b/desktoppackage/contents/explorer/AppletAlternatives.qml
+index 7bc0a6b..d4b7c91 100644
+--- a/desktoppackage/contents/explorer/AppletAlternatives.qml
++++ b/desktoppackage/contents/explorer/AppletAlternatives.qml
+@@ -15,7 +15,7 @@ import org.kde.plasma.plasmoid
+ import org.kde.kirigami as Kirigami
+ 
+ import org.kde.plasma.private.shell
+-import org.kde.plasma.shell
++import com.oniimediaworks.rainbow.shell
+ 
+ PlasmaCore.Dialog {
+     id: dialog
+diff --git a/desktoppackage/contents/lockscreen/LockScreenUi.qml b/desktoppackage/contents/lockscreen/LockScreenUi.qml
+index f4254bd..6c7aa6f 100644
+--- a/desktoppackage/contents/lockscreen/LockScreenUi.qml
++++ b/desktoppackage/contents/lockscreen/LockScreenUi.qml
+@@ -22,7 +22,7 @@ import org.kde.kirigami as Kirigami
+ import org.kde.kscreenlocker as ScreenLocker
+ import org.kde.ki18n
+ 
+-import org.kde.plasma.private.sessions
++import com.oniimediaworks.rainbow.sessions
+ import org.kde.breeze.components
+ 
+ Item {
+diff --git a/desktoppackage/contents/logout/LogoutControls.qml b/desktoppackage/contents/logout/LogoutControls.qml
+index 6c9f996..2657a10 100644
+--- a/desktoppackage/contents/logout/LogoutControls.qml
++++ b/desktoppackage/contents/logout/LogoutControls.qml
+@@ -13,7 +13,7 @@ import org.kde.kirigami as Kirigami
+ 
+ import org.kde.breeze.components
+ 
+-import org.kde.plasma.private.sessions
++import com.oniimediaworks.rainbow.sessions
+ 
+ Item {
+     id: controls
+diff --git a/desktoppackage/contents/views/Panel.qml b/desktoppackage/contents/views/Panel.qml
+index aea1844..737a304 100644
+--- a/desktoppackage/contents/views/Panel.qml
++++ b/desktoppackage/contents/views/Panel.qml
+@@ -11,10 +11,10 @@ import QtQml
+ 
+ import org.kde.plasma.core as PlasmaCore
+ import org.kde.ksvg as KSvg
+-import org.kde.taskmanager as TaskManager
++import com.oniimediaworks.rainbow.taskmanager as TaskManager
+ import org.kde.kwindowsystem
+ import org.kde.kirigami as Kirigami
+-import org.kde.plasma.shell
++import com.oniimediaworks.rainbow.shell
+ import org.kde.plasma.workspace.keyboardlayout as Keyboards
+ 
+ import org.kde.plasma.plasmoid
+diff --git a/desktoppackage/metadata.json b/desktoppackage/metadata.json
+index ae94905..9e9d2c7 100644
+--- a/desktoppackage/metadata.json
++++ b/desktoppackage/metadata.json
+@@ -121,9 +121,9 @@
+         "Description[zh_CN]": "桌面视图小工具",
+         "Description[zh_TW]": "桌面檢視設備",
+         "Icon": "user-desktop",
+-        "Id": "org.kde.plasma.desktop",
++        "Id": "com.oniimediaworks.lavender.desktop",
+         "License": "GPL-2.0+",
+-        "Name": "Desktop",
++        "Name": "Lavender Desktop",
+         "Name[af]": "Werkskerm",
+         "Name[ar]": "سطح المكتب",
+         "Name[ast]": "Escritoriu",

@@ -1,0 +1,87 @@
+name: Fedora Lavender desktop RPMs
+on:
+  push:
+    branches: [develop, unstable, "review/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fedora-lavender-desktop-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rpm:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - upstream: "6.8.4"
+            upstream_rev: 01c1dbab35ac4c89d0235ef0420924f2c8b0f6ad
+    container: fedora:45
+    timeout-minutes: 120
+    steps:
+      - name: Install Fedora packaging tools
+        run: |
+          dnf -y install git gcc gcc-c++ make redhat-rpm-config rpm-build \
+            createrepo_c curl cpio tar gzip xz findutils diffutils binutils \
+            'dnf5-command(builddep)' 'dnf5-command(download)'
+      - name: Build against Fedora's release repository only (no updates)
+        run: |
+          # Same rule as lavender-workspace: build against the release Qt and Frameworks
+          # (carabiner packaging/lavender-lockstep.env), run on the newer ones.
+          mkdir -p /etc/dnf/repos.override.d
+          printf '[updates]\nenabled=0\n' > /etc/dnf/repos.override.d/lavender-release-only.repo
+          dnf5 repolist --enabled
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: workflow
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: KDE/plasma-desktop
+          ref: ${{ matrix.upstream_rev }}
+          persist-credentials: false
+          path: upstream
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: mytop-project/carabiner
+          ref: develop
+          persist-credentials: false
+          path: guard
+          sparse-checkout: |
+            packaging/check-kde-name-overlap.sh
+            packaging/lavender-lockstep.env
+          sparse-checkout-cone-mode: false
+      - name: Build and check the Lavender desktop packages
+        shell: bash
+        env:
+          UPSTREAM_VERSION: ${{ matrix.upstream }}
+          PACKAGING_REV: ${{ github.sha }}
+        run: |
+          git config --global --add safe.directory '*'
+          export KDE_NAME_GUARD=$PWD/guard/packaging/check-kde-name-overlap.sh
+          bash workflow/packaging/fedora45/build-lavender-desktop-rpms.sh \
+            "$PWD/workflow" "$PWD/upstream" "$PWD/repository"
+      - name: Check the packages against the Lavender lockstep Qt series
+        shell: bash
+        run: |
+          set -euo pipefail
+          . guard/packaging/lavender-lockstep.env
+          bad=0
+          for rpm in repository/*.rpm; do
+            for tag in $(rpm -qp --requires "$rpm" | grep -oE 'Qt_6\.[0-9]+' | sort -u); do
+              if [ "$tag" != "Qt_$LAVENDER_QT_SERIES" ]; then
+                printf 'Lockstep drift: %s needs %s, lockstep Qt is %s\n' "$rpm" "$tag" "$LAVENDER_QT_SERIES" >&2
+                bad=1
+              fi
+            done
+          done
+          test $bad = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lavender-fedora-45-x86_64-desktop-${{ matrix.upstream }}
+          path: repository/
+          if-no-files-found: error
