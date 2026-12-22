@@ -28,12 +28,12 @@ jobs:
           dnf -y install git gcc gcc-c++ make redhat-rpm-config rpm-build \
             createrepo_c curl cpio tar gzip xz findutils diffutils binutils \
             'dnf5-command(builddep)' 'dnf5-command(download)'
-      - name: Build against Fedora's release repository only (no updates)
+      - name: Build against Fedora's updates, where stock Plasma 6.8.4 and its Qt live
         run: |
-          # Same rule as lavender-workspace: build against the release Qt and Frameworks
-          # (carabiner packaging/lavender-lockstep.env), run on the newer ones.
-          mkdir -p /etc/dnf/repos.override.d
-          printf '[updates]\nenabled=0\n' > /etc/dnf/repos.override.d/lavender-release-only.repo
+          # The applet plugins link Qt's private QML API, which only loads on the Qt minor it
+          # was built against. Stock Plasma 6.8.4 runs on the Qt in Fedora's updates (carabiner
+          # packaging/lavender-lockstep.env LAVENDER_DESKTOP_QT_SERIES), so build against that.
+          dnf5 -y --refresh upgrade
           dnf5 repolist --enabled
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -73,8 +73,8 @@ jobs:
           bad=0
           for rpm in repository/*.rpm; do
             for tag in $(rpm -qp --requires "$rpm" | grep -oE 'Qt_6\.[0-9]+' | sort -u); do
-              if [ "$tag" != "Qt_$LAVENDER_QT_SERIES" ]; then
-                printf 'Lockstep drift: %s needs %s, lockstep Qt is %s\n' "$rpm" "$tag" "$LAVENDER_QT_SERIES" >&2
+              if [ "$tag" != "Qt_$LAVENDER_DESKTOP_QT_SERIES" ]; then
+                printf 'Lockstep drift: %s needs %s, lockstep Qt is %s\n' "$rpm" "$tag" "$LAVENDER_DESKTOP_QT_SERIES" >&2
                 bad=1
               fi
             done
