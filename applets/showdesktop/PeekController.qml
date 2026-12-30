@@ -4,7 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-import plasma.applet.org.kde.plasma.showdesktop
+import plasma.applet.com.oniimediaworks.lavender.showdesktop
 import org.kde.plasma.plasmoid
 
 

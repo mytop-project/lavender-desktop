@@ -10,7 +10,7 @@ module and not see Carabiner's windows or Lavender's lock action. These copies i
 modules and carry Lavender ids, so neither desktop ever loads the other's copy.
 
 Rule (Mech, 2026-12-21): "Our libraries need to namespace differently, even if they're the same code
-with only a single line changed." Forks with any patch get their own repository.
+with only a single line changed." Product changes live directly in their maintained source repositories; builds never apply a product patch set.
 
 | Lavender id | KDE original |
 |---|---|
@@ -23,15 +23,23 @@ with only a single line changed." Forks with any patch get their own repository.
 | `com.oniimediaworks.lavender.showdesktop` | `org.kde.plasma.showdesktop` |
 | `com.oniimediaworks.lavender.minimizeall` | `org.kde.plasma.minimizeall` |
 
-## Layout
-- `packaging/fedora45/lavender-desktop-mytop.patch`: the only change to KDE's sources (ids and imports).
-  Made against `KDE/plasma-desktop` `v6.8.4` (`01c1dbab35ac`).
-- `packaging/fedora45/lavender-desktop.spec`: builds KDE's sources with the patch and ships only the
-  pieces above, under `/usr/lib/lavender`. Lavender's session finds them through its own
-  `XDG_DATA_DIRS` and plugin path; KDE never lists them.
-- `packaging/fedora45/build-lavender-desktop-rpms.sh`: the CI build. Fails on any shared file,
-  `Provides`, `Conflicts`/`Obsoletes`, a file outside the prefix, or a library, QML, CMake, Plasma or
-  symbol name shared with Fedora's Plasma packages (carabiner `packaging/check-kde-name-overlap.sh`).
+## Source and packaging
+
+This repository is the maintained Lavender Plasma Desktop fork. The complete
+upstream KDE Plasma Desktop history through version 6.8.4
+(`01c1dbab35ac4c89d0235ef0420924f2c8b0f6ad`) is merged into the existing
+Lavender packaging history. The previous OMW applet changes are now part
+of the maintained source files. See [upstream documentation](README.upstream.md)
+and [upstream licensing](LICENSES/).
+
+- The applet and shell source in `applets/` and `desktoppackage/` carries
+  the Lavender identifiers and Rainbow imports.
+- `packaging/fedora45/lavender-desktop.spec` packages the exact Lavender
+  source revision directly; no additional KDE checkout or build-time patch.
+- `packaging/fedora45/build-lavender-desktop-rpms.sh` archives the selected
+  immutable own-source commit and emits its provenance. It retains existing
+  namespace, file overlap, Qt lockstep and coinstall checks against stock
+  Plasma through Carabiner's packaging guard.
 
 ## Rules
 Latest code is on `develop`; commit directly, no pull requests. Builds run in CI only. Release flow:

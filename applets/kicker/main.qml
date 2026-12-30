@@ -11,7 +11,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 
 PlasmoidItem {
     id: kicker
@@ -19,7 +19,7 @@ PlasmoidItem {
     signal reset
     signal modelRefreshed
 
-    readonly property bool isDash: Plasmoid.pluginName === "org.kde.plasma.kickerdash"
+    readonly property bool isDash: Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash"
 
     switchWidth: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumWidth
     switchHeight: isDash || !fullRepresentationItem ? 0 : fullRepresentationItem.Layout.minimumHeight

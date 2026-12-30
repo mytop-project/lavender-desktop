@@ -14,7 +14,7 @@ import QtQuick.Layouts
 import QtQuick.Controls as QQC2
 
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 import org.kde.ksvg as KSvg
 import org.kde.iconthemes as KIconThemes
 import org.kde.kirigami as Kirigami

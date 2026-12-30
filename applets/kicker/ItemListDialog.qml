@@ -10,7 +10,7 @@ import QtQuick.Layouts
 
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 
 Kicker.SubMenu {
     id: itemDialog

@@ -8,7 +8,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import org.kde.kitemmodels as KItemModels
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 
 KickoffListView {
     id: root

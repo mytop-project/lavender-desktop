@@ -12,9 +12,9 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 import org.kde.plasma.private.mpris as Mpris
-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
+import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
 
 PlasmaExtras.Menu {
     id: menu

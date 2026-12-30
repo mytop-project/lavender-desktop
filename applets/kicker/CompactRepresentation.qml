@@ -12,12 +12,12 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 
 Item {
     id: root
 
-    readonly property bool isDash: Plasmoid.pluginName === "org.kde.plasma.kickerdash"
+    readonly property bool isDash: Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash"
     readonly property bool vertical: (Plasmoid.formFactor === PlasmaCore.Types.Vertical)
     readonly property bool useCustomButtonImage: (Plasmoid.configuration.useCustomButtonImage
         && Plasmoid.configuration.customButtonImage.length !== 0)

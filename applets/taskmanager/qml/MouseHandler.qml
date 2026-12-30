@@ -6,9 +6,9 @@
 
 import QtQuick
 
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 import org.kde.plasma.plasmoid
-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
+import plasma.applet.com.oniimediaworks.lavender.taskmanager as TaskManagerApplet
 
 DropArea {
     id: dropArea

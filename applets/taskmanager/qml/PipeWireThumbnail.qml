@@ -6,7 +6,7 @@
 
 import QtQuick
 import org.kde.pipewire as PipeWire
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 
 PipeWire.PipeWireSourceItem {
     id: pipeWireSourceItem

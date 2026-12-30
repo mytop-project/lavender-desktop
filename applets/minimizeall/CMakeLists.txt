@@ -1,2 +1,2 @@
 
-plasma_install_package(package org.kde.plasma.minimizeall)
+plasma_install_package(package com.oniimediaworks.lavender.minimizeall)

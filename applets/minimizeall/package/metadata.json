@@ -122,7 +122,7 @@
         "Description[zh_TW]": "藉由將所有視窗最小化來顯示桌面",
         "EnabledByDefault": true,
         "Icon": "user-desktop",
-        "Id": "org.kde.plasma.minimizeall",
+        "Id": "com.oniimediaworks.lavender.minimizeall",
         "License": "GPL-2.0+",
         "Name": "Minimize All Windows",
         "Name[ar]": "صغّر كلّ النّوافذ",
@@ -184,5 +184,5 @@
     "X-Plasma-Provides": [
         "org.kde.plasma.windowmanagement"
     ],
-    "X-Plasma-RootPath": "org.kde.plasma.showdesktop"
+    "X-Plasma-RootPath": "com.oniimediaworks.lavender.showdesktop"
 }

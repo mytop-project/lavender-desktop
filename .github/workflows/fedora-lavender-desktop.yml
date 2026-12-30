@@ -1,7 +1,7 @@
 name: Fedora Lavender desktop RPMs
 on:
   push:
-    branches: [develop, unstable, "review/**"]
+    branches: [develop, unstable]
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,6 @@ jobs:
       matrix:
         include:
           - upstream: "6.8.4"
-            upstream_rev: 01c1dbab35ac4c89d0235ef0420924f2c8b0f6ad
     container: fedora:45
     timeout-minutes: 120
     steps:
@@ -38,13 +37,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          path: workflow
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: KDE/plasma-desktop
-          ref: ${{ matrix.upstream_rev }}
-          persist-credentials: false
-          path: upstream
+          path: source
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: mytop-project/carabiner
@@ -59,12 +52,12 @@ jobs:
         shell: bash
         env:
           UPSTREAM_VERSION: ${{ matrix.upstream }}
-          PACKAGING_REV: ${{ github.sha }}
+          SOURCE_REV: ${{ github.sha }}
         run: |
           git config --global --add safe.directory '*'
           export KDE_NAME_GUARD=$PWD/guard/packaging/check-kde-name-overlap.sh
-          bash workflow/packaging/fedora45/build-lavender-desktop-rpms.sh \
-            "$PWD/workflow" "$PWD/upstream" "$PWD/repository"
+          bash source/packaging/fedora45/build-lavender-desktop-rpms.sh \
+            "$PWD/source" "$PWD/repository"
       - name: Check the packages against the Lavender lockstep Qt series
         shell: bash
         run: |

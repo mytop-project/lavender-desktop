@@ -12,7 +12,7 @@ import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 
 KCM.SimpleKCM {
     id: root

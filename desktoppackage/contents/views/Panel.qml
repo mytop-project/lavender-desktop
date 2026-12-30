@@ -11,10 +11,10 @@ import QtQml
 
 import org.kde.plasma.core as PlasmaCore
 import org.kde.ksvg as KSvg
-import org.kde.taskmanager as TaskManager
+import com.oniimediaworks.rainbow.taskmanager as TaskManager
 import org.kde.kwindowsystem
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.shell
+import com.oniimediaworks.rainbow.shell
 import org.kde.plasma.workspace.keyboardlayout as Keyboards
 
 import org.kde.plasma.plasmoid

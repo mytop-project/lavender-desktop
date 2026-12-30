@@ -2,7 +2,7 @@ add_definitions(-DTRANSLATION_DOMAIN="plasma_applet_org.kde.plasma.showdesktop")
 
 qt_add_dbus_interface(showdesktop_SRCS org.kde.KWin.xml kwin_interface)
 
-plasma_add_applet(org.kde.plasma.showdesktop
+plasma_add_applet(com.oniimediaworks.lavender.showdesktop
     QML_SOURCES
         main.qml
         Controller.qml
@@ -16,7 +16,7 @@ plasma_add_applet(org.kde.plasma.showdesktop
     GENERATE_APPLET_CLASS
 )
 
-target_link_libraries(org.kde.plasma.showdesktop PRIVATE
+target_link_libraries(com.oniimediaworks.lavender.showdesktop PRIVATE
      Qt::Core
      Qt::DBus
      Qt::Qml

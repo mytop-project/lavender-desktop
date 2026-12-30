@@ -13,7 +13,7 @@ import org.kde.kirigami as Kirigami
 
 import org.kde.breeze.components
 
-import org.kde.plasma.private.sessions
+import com.oniimediaworks.rainbow.sessions
 
 Item {
     id: controls

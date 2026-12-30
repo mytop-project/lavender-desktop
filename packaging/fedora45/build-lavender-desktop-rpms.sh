@@ -1,37 +1,38 @@
 #!/usr/bin/env bash
 # Build Lavender's plasma-desktop pieces on GitHub Actions only (no local builds), then prove
 # they share no file, capability or name with stock Plasma (tracker #1013).
-# Usage: build-lavender-desktop-rpms.sh PACKAGING_CHECKOUT UPSTREAM_CHECKOUT REPOSITORY_OUT
-# Env:   UPSTREAM_VERSION (Plasma release), UPSTREAM_REV (KDE/plasma-desktop commit of that release),
-#        PACKAGING_REV, KDE_NAME_GUARD (carabiner packaging/check-kde-name-overlap.sh).
+# Usage: build-lavender-desktop-rpms.sh SOURCE_CHECKOUT REPOSITORY_OUT
+# Env:   UPSTREAM_VERSION (base Plasma release), SOURCE_REV (exact maintained Lavender commit),
+#        KDE_NAME_GUARD (carabiner packaging/check-kde-name-overlap.sh).
 set -euo pipefail
 
 if [[ ${GITHUB_ACTIONS:-} != true ]] ||
-    [[ ${GITHUB_REF:-} != refs/heads/unstable && ${GITHUB_REF:-} != refs/heads/develop && ${GITHUB_REF:-} != refs/heads/review/* ]] ||
+    [[ ${GITHUB_REF:-} != refs/heads/unstable && ${GITHUB_REF:-} != refs/heads/develop ]] ||
     [[ $(rpm -E '%fedora') != 45 || $(uname -m) != x86_64 ]]; then
-    echo 'Lavender desktop builds run only on unstable, develop or a review branch in the Fedora 45 x86_64 workflow.' >&2
+    echo 'Lavender desktop builds run only on unstable or develop in the Fedora 45 x86_64 workflow.' >&2
     exit 1
 fi
 
 version=${UPSTREAM_VERSION:?}
-# The KDE/plasma-desktop commit tagged v$version, so the source cannot move under a tag.
+# The original KDE/plasma-desktop v$version base, retained in Lavender history.
+# This is provenance only: the build source is Lavender itself.
 case $version in
     6.8.4) expected_rev=01c1dbab35ac4c89d0235ef0420924f2c8b0f6ad ;;
     *) echo "Unsupported Plasma release $version" >&2; exit 1 ;;
 esac
-packaging_checkout=${1:?}
-upstream=${2:?}
-repository=${3:?}
-test "$(git -C "$packaging_checkout" rev-parse HEAD)" = "${PACKAGING_REV:?}"
-test "$(git -C "$upstream" rev-parse HEAD)" = "$expected_rev"
-packaging=$packaging_checkout/packaging/fedora45
+source_checkout=${1:?}
+repository=${2:?}
+test "$(git -C "$source_checkout" rev-parse HEAD)" = "${SOURCE_REV:?}"
+test -z "$(git -C "$source_checkout" status --porcelain)"
+grep -Fx "set(PROJECT_VERSION \"$version\")" "$source_checkout/CMakeLists.txt"
+packaging=$source_checkout/packaging/fedora45
 
 work=$(mktemp -d "${RUNNER_TEMP:?}/lavender-desktop.XXXXXX")
 trap 'rm -rf "$work"' EXIT
 top=$work/top
 mkdir -p "$top/SPECS" "$top/SOURCES" "$repository"
-git -C "$upstream" archive --prefix="plasma-desktop-$version/" -o "$top/SOURCES/plasma-desktop-$version.tar.gz" HEAD
-cp "$packaging/lavender-desktop-mytop.patch" "$top/SOURCES/"
+git -C "$source_checkout" archive --format=tar.gz --prefix="lavender-desktop-$version/" \
+    -o "$top/SOURCES/lavender-desktop-$version.tar.gz" "$SOURCE_REV"
 sed "s/^Version:        .*/Version:        $version/" "$packaging/lavender-desktop.spec" > "$top/SPECS/lavender-desktop.spec"
 
 dnf5 -y install kf6-rpm-macros cmake gcc-c++ ninja-build binutils
@@ -72,4 +73,7 @@ fi
 test $fail = 0
 bash "${KDE_NAME_GUARD:?}" "$repository" "$stock"
 
-printf 'upstream %s %s\nlavender-desktop-packaging %s\n' "$version" "$expected_rev" "$PACKAGING_REV" > "$repository/source-revisions.txt"
+# Keep the historical receipt key for existing Carabiner consumers; both
+# keys now identify the exact maintained source and packaging commit.
+printf 'upstream %s %s\nlavender-desktop-source %s\nlavender-desktop-packaging %s\n' \
+    "$version" "$expected_rev" "$SOURCE_REV" "$SOURCE_REV" > "$repository/source-revisions.txt"

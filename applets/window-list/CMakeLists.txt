@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2025 Nicolas Fella <nicolas.fella@gmx.de>
 # SPDX-License-Identifier: BSD-3-Clause
 
-plasma_add_applet(org.kde.plasma.windowlist
+plasma_add_applet(com.oniimediaworks.lavender.windowlist
     QML_SOURCES
         ConfigGeneral.qml
         config.qml

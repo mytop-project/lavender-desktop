@@ -15,7 +15,7 @@ import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 
 import org.kde.plasma.private.shell
-import org.kde.plasma.shell
+import com.oniimediaworks.rainbow.shell
 
 PlasmaCore.Dialog {
     id: dialog

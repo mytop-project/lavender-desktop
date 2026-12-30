@@ -45,7 +45,7 @@ PlasmoidItem {
     * @c true if the current applet is Minimize All, @c false if the
     * current applet is Show Desktop.
     */
-    readonly property bool isMinimizeAll: Plasmoid.pluginName === "org.kde.plasma.minimizeall"
+    readonly property bool isMinimizeAll: Plasmoid.pluginName === "com.oniimediaworks.lavender.minimizeall"
 
     readonly property Controller primaryController: isMinimizeAll ? minimizeAllController : peekController
 

@@ -11,7 +11,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PC3
-import org.kde.plasma.shell
+import com.oniimediaworks.rainbow.shell
 import org.kde.kquickcontrols
 import "panelconfiguration"
 

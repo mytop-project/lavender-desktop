@@ -14,13 +14,13 @@ import org.kde.kcmutils as KCMUtils
 import org.kde.kirigami as Kirigami
 import org.kde.ksvg as KSvg
 import org.kde.plasma.core as PlasmaCore
-import org.kde.plasma.private.kicker as Kicker
+import com.oniimediaworks.rainbow.kicker as Kicker
 import org.kde.plasma.plasmoid
 
 KCMUtils.SimpleKCM {
     id: configGeneral
 
-    readonly property bool isDash: (Plasmoid.pluginName === "org.kde.plasma.kickerdash")
+    readonly property bool isDash: (Plasmoid.pluginName === "com.oniimediaworks.lavender.kickerdash")
 
     property string cfg_icon: Plasmoid.configuration.icon
     property bool cfg_useCustomButtonImage: Plasmoid.configuration.useCustomButtonImage

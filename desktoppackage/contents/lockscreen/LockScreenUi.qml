@@ -22,7 +22,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kscreenlocker as ScreenLocker
 import org.kde.ki18n
 
-import org.kde.plasma.private.sessions
+import com.oniimediaworks.rainbow.sessions
 import org.kde.breeze.components
 
 Item {

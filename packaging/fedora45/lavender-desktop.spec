@@ -30,8 +30,7 @@ Release:        1.lavender.%{?lavender_build}%{!?lavender_build:1}%{?dist}
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later AND LGPL-2.1-or-later AND GPL-3.0-or-later
 URL:            %{?lavender_desktop_url}%{!?lavender_desktop_url:https://example.invalid/lavender-desktop}
 
-Source0:        plasma-desktop-%{version}.tar.gz
-Patch1:         lavender-desktop-mytop.patch
+Source0:        lavender-desktop-%{version}.tar.gz
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
@@ -53,7 +52,7 @@ modules from lavender-workspace and carry com.oniimediaworks.lavender ids. Insta
 and licensing.
 
 %prep
-%autosetup -p1 -n plasma-desktop-%{version}
+%setup -q -n lavender-desktop-%{version}
 
 %build
 %cmake_kf6 -DBUILD_TESTING:BOOL=OFF

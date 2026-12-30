@@ -254,7 +254,8 @@ add_definitions(
 
 configure_file(config-workspace.h.cmake ${CMAKE_CURRENT_BINARY_DIR}/config-workspace.h)
 
-plasma_install_package(desktoppackage org.kde.plasma.desktop shells shell)
+# Lavender's copy of the shell package, imports the Rainbow modules (tracker #1013).
+plasma_install_package(desktoppackage com.oniimediaworks.lavender.desktop shells shell)
 
 if (INSTALL_SDDM_THEME)
     configure_file(sddm-theme/theme.conf.cmake ${CMAKE_CURRENT_BINARY_DIR}/sddm-theme/theme.conf)
