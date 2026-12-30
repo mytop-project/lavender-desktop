@@ -1,0 +1,99 @@
+# Copyright (C) 2024 This file is copyright:
+# This file is distributed under the same license as the plasma-desktop package.
+#
+# SPDX-FileCopyrightText: 2024 aalam <aalam@punlinux.org>
+# SPDX-FileCopyrightText: 2026 A S Alam <aman@punlinux.org>
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma-desktop\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-11-03 03:01+0000\n"
+"PO-Revision-Date: 2026-11-26 11:30-0500\n"
+"Last-Translator: A S Alam <aman@punlinux.org>\n"
+"Language-Team: pa\n"
+"Language: pa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Lokalize 26.08.3\n"
+
+#: KeyboardButton.qml:19
+msgctxt "@action:button opens layout chooser %1 is current"
+msgid "Keyboard Layout: %1"
+msgstr "ਕੀਬੋਰਡ ਲੇਆਉਟ: %1"
+
+#: Login.qml:86
+msgctxt "@info:placeholder in textfield"
+msgid "Username"
+msgstr "ਵਰਤੋਂਕਾਰ ਦਾ ਨਾਂ"
+
+#: Login.qml:103
+msgctxt "@info:placeholder in textfield"
+msgid "Password"
+msgstr "ਪਾਸਵਰਡ"
+
+#: Login.qml:145
+msgctxt "@action:button Accessible name"
+msgid "Log in"
+msgstr "ਲਾਗ ਇਨ"
+
+#: Login.qml:151
+msgctxt "@action:button"
+msgid "Log In"
+msgstr "ਲਾਗ ਇਨ"
+
+#: Main.qml:201
+msgctxt "@info:status"
+msgid "Caps Lock is on"
+msgstr "ਕੈਪਸ ਲਾਕ ਚਾਲੂ ਹੈ"
+
+#: Main.qml:213
+msgctxt "Suspend to disk"
+msgid "Hibernate"
+msgstr "ਹਾਈਬਰਨੇਟ"
+
+#: Main.qml:219 Main.qml:358
+msgctxt "@action:button Suspend to RAM"
+msgid "Sleep"
+msgstr "ਸਲੀਪ"
+
+#: Main.qml:225 Main.qml:364
+msgctxt "@action:button"
+msgid "Restart"
+msgstr "ਮੁੜ-ਚਾਲੂ ਕਰੋ"
+
+#: Main.qml:231 Main.qml:370
+msgctxt "@action:button"
+msgid "Shut Down"
+msgstr "ਬੰਦ ਕਰੋ"
+
+#: Main.qml:237
+msgctxt "@action:button For switching to a username and password prompt"
+msgid "Other…"
+msgstr "ਹੋਰ…"
+
+#: Main.qml:344
+msgctxt "@info:usagetip"
+msgid "Type in Username and Password"
+msgstr "ਵਰਤੋਂਕਾਰ-ਨਾਂ ਅਤੇ ਪਾਸਵਰਡ ਲਿਖੋ"
+
+#: Main.qml:376
+msgctxt "@action:button"
+msgid "List Users"
+msgstr "ਵਰਤੋਂਕਾਰਾਂ ਦੀ ਸੂਚੀ"
+
+#: Main.qml:450
+msgctxt "Button to show/hide virtual keyboard"
+msgid "Virtual Keyboard"
+msgstr "ਵਰਚੁਅਲ ਕੀਬੋਰਡ"
+
+#: Main.qml:512
+msgctxt "@info:status"
+msgid "Login Failed"
+msgstr "ਲਾਗਇਨ ਅਸਫ਼ਲ ਹੈ"
+
+#: SessionButton.qml:18
+msgctxt "@action:button opens sessions menu %1 is current"
+msgid "Desktop Session: %1"
+msgstr "ਡੈਸਕਟਾਪ ਸ਼ੈਸ਼ਨ: %1"
